@@ -1,0 +1,64 @@
+(function (g) {
+  const DIA = 864e5, MES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  // datas em "número de dias" (UTC) para não sofrer com fuso
+  const day = (y, m, d) => Math.round(Date.UTC(y, m, d) / DIA);
+  const serial = s => Math.round(s) - 25569;
+  const parts = n => { const x = new Date(n * DIA); return { y: x.getUTCFullYear(), m: x.getUTCMonth(), d: x.getUTCDate(), w: x.getUTCDay() }; };
+  const hojeN = () => { const x = new Date(); return day(x.getFullYear(), x.getMonth(), x.getDate()); };
+  const num = v => typeof v === 'number' ? v : 0;
+  // C = Contas!A4:N36, B = Bastidores!A4:K44 (matrizes de valores)
+  function montar(C, B, hoje) {
+    if (String(C[0][0]).trim() !== 'Conta' || !String(C[18][0]).startsWith('Saldo da caixinha') || String(B[15][0]) !== 'Valor de cada conta')
+      throw new Error('A planilha está diferente do esperado.');
+    const meses = []; for (let m = 0; m < 7; m++) meses.push(serial(B[15][1 + m]));
+    const total = meses.map((_, m) => num(B[35][1 + m])), pote = meses.map((_, m) => num(B[40][1 + m]));
+    const seg0 = serial(B[5][1]), inicial = num(B[0][1]), aviso = num(B[11][1]) || 3, mercado = num(B[12][1]);
+    const itens = [];
+    for (let r = 0; r < 16; r++) {
+      const c = C[1 + r]; if (!c[0]) continue;
+      for (let m = 0; m < 7; m++) {
+        const valor = num(B[16 + r][1 + m]); if (valor <= 0) continue;
+        const p = parts(meses[m]), ult = parts(day(p.y, p.m + 1, 1) - 1).d;
+        const vence = typeof c[5] === 'number' ? meses[m] + Math.min(c[5], ult) - 1 : null;
+        const auto = c[6] === 'Sim' && vence !== null, ok = c[7 + m] === '✓';
+        itens.push({ nome: String(c[0]), como: String(c[2] || ''), linha: 5 + r, m, valor, vence, auto, ok, pago: ok || (auto && hoje >= vence) });
+      }
+    }
+    const h = parts(hoje), p0 = parts(meses[0]), mReal = (h.y - p0.y) * 12 + h.m - p0.m;
+    const mes = Math.max(0, Math.min(6, mReal));
+    const saldos = meses.map((_, m) => typeof C[18][7 + m] === 'number' ? C[18][7 + m] : null);
+    let ls = -1; saldos.forEach((s, m) => { if (s !== null) ls = m; });
+    const caixinha = ls < 0 ? inicial : saldos[ls];
+    let reserva = caixinha; for (let m = ls + 1; m < 7; m++) reserva -= total[m];
+    const seg = hoje < seg0 ? seg0 : hoje - (hoje - seg0) % 7, ps = parts(seg);
+    const mp = Math.max(0, Math.min(6, (ps.y - p0.y) * 12 + ps.m - p0.m));
+    const abertas = itens.filter(i => !i.pago && !i.auto);
+    const agora = abertas.filter(i => i.vence !== null && i.vence <= hoje + aviso).sort((a, b) => a.vence - b.vence);
+    const depois = abertas.filter(i => i.vence !== null && i.vence > hoje + aviso).sort((a, b) => a.vence - b.vence);
+    const proxima = depois.length ? { vence: depois[0].vence, itens: depois.filter(i => i.vence === depois[0].vence) } : null;
+    return { hoje, meses, total, mes, antes: hoje < meses[0], fim: mReal > 6, itens, agora, proxima, saldos, ls, caixinha, reserva, mercado,
+      semana: { valor: pote[mp], comecou: hoje >= seg0, seg0, faltam: seg + 7 - hoje } };
+  }
+  function status(v, hoje) { const n = v - hoje; return n < 0 ? 'Atrasada' : n === 0 ? 'Vence hoje' : n === 1 ? 'Vence amanhã' : 'Vence em ' + n + ' dias'; }
+  function valorBR(t) {
+    t = String(t).replace(/[R$\s]/g, ''); if (!/^\d[\d.,]*$/.test(t)) return null;
+    if (t.includes(',')) { if (!/^(\d+|\d{1,3}(\.\d{3})+),\d{1,2}$/.test(t)) return null; t = t.replace(/\./g, '').replace(',', '.'); }
+    else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+    else if (!/^\d+(\.\d{1,2})?$/.test(t)) return null;
+    return Number(t);
+  }
+  const brl = n => (n < 0 ? '−' : '') + 'R$ ' + Math.abs(n).toLocaleString('pt-BR', { minimumFractionDigits: Math.abs(n % 1) > .004 ? 2 : 0, maximumFractionDigits: 2 });
+  // Lembretes mensais: dia 1º e cada dia de vencimento (véspera + dia). Sem valores nem nomes de contas no link.
+  function lembretes(st, url) {
+    const dias = [...new Set(st.itens.filter(i => !i.auto && i.vence !== null).map(i => parts(i.vence).d))].sort((a, b) => a - b);
+    const fim = parts(st.meses[6]), ate = '' + fim.y + String(fim.m + 1).padStart(2, '0') + '31T235959Z';
+    const mk = (titulo, ds) => {
+      let n = Math.max(st.hoje + 1, st.meses[0]); while (!ds.includes(parts(n).d)) n++;
+      const p = parts(n), b = '' + p.y + String(p.m + 1).padStart(2, '0') + String(p.d).padStart(2, '0');
+      const q = new URLSearchParams({ action: 'TEMPLATE', text: titulo, dates: b + 'T090000/' + b + 'T091500', ctz: 'America/Sao_Paulo', details: 'Abra o app: ' + url, recur: 'RRULE:FREQ=MONTHLY;BYMONTHDAY=' + ds.join(',') + ';UNTIL=' + ate });
+      return { titulo, link: 'https://calendar.google.com/calendar/render?' + q };
+    };
+    return [mk('Dia 1º: resgatar da caixinha', [1])].concat(dias.map(d => mk('Pagar as contas do dia ' + d, d > 1 ? [d - 1, d] : [1])));
+  }
+  g.Logic = { montar, status, valorBR, brl, parts, hojeN, day, MES, lembretes };
+})(typeof window === 'undefined' ? globalThis : window);

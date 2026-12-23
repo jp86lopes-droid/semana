@@ -1,28 +1,36 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Minha Semana</title><meta name="theme-color" content="#0F766E"><meta name="robots" content="noindex">
+<title>Minha Semana</title><meta name="theme-color" content="#7A1FC4"><meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
 <style>
-:root{--bg:#F4F8F7;--card:#fff;--ink:#1F2A37;--mut:#5B6675;--teal:#0F766E;--soft:#E1F1EE;--line:#E1E7EA;--red:#B42318;--redb:#FEECEA;--amb:#8A4B08;--ambb:#FFF4D6}
+:root{--bg:#FBF8FE;--card:#fff;--ink:#2B1B3D;--mut:#665A75;--pur:#7A1FC4;--purd:#4B1279;--lil:#F1E6FB;--pink:#FFE3ED;--pinkd:#A31B55;--gre:#DDF5E6;--gred:#155C39;--line:#E9DFF3}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,Roboto,sans-serif}
-main{max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 16px 40px;display:flex;flex-direction:column;gap:16px}
-h1{font-size:24px;margin:0}h2{font-size:18px;margin:0 0 4px}p{margin:0}.mut{color:var(--mut);font-size:15px}
-.card{background:var(--card);border-radius:20px;padding:18px;border:1px solid var(--line)}
-.pote{background:var(--teal);color:#fff;border:0;text-align:center;padding:24px 18px}.pote b{display:block;font-size:58px;line-height:1.1;margin:4px 0 8px;font-variant-numeric:tabular-nums}
-.pagar.r{background:var(--redb);border-color:#F6C6C1}.pagar.r h2,.r .st{color:var(--red)}.pagar.a{background:var(--ambb);border-color:#F2DC9E}.pagar.a h2,.a .st{color:var(--amb)}
-.it{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(0,0,0,.08)}.it>div{flex:1;min-width:0}.it strong{display:block}.st{font-size:14px}
-button,.btn{font:600 16px system-ui,Roboto,sans-serif;border:0;border-radius:14px;min-height:48px;padding:0 18px;background:var(--teal);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-button:disabled{opacity:.5}.full{width:100%;margin-top:12px}.sec{background:var(--soft);color:var(--teal)}.link{background:none;color:var(--teal);padding:0 8px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 system-ui,Roboto,sans-serif}
+main{max-width:480px;margin:0 auto;padding:0 16px calc(env(safe-area-inset-bottom) + 104px);display:flex;flex-direction:column;gap:14px}
+.top{background:var(--pur);color:#fff;margin:0 -16px;padding:calc(env(safe-area-inset-top) + 22px) 20px 44px;border-radius:0 0 28px 28px}.top+*{margin-top:-38px}
+h1{font-size:26px;line-height:1.2;margin:0}h2{font-size:21px;line-height:1.25;margin:0}h3{font-size:17px;margin:0}p{margin:0}.top p{opacity:.92}
+.mut{color:var(--mut);font-size:15px}.card{background:var(--card);border-radius:22px;padding:18px;border:1px solid var(--line)}
+.pink{background:var(--pink);border-color:#F9C9DA}.pink h2{color:var(--pinkd)}.lil{background:var(--lil);border-color:#DFCBF2}.lil h2{color:var(--purd)}.gre{background:var(--gre);border-color:#BFE8CE}.gre h2,.gre h3{color:var(--gred)}
+.big{font-size:52px;font-weight:800;line-height:1.05;letter-spacing:-1px;color:var(--gred);margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.days{display:flex;gap:6px;margin:14px 0 8px}.days i{flex:1;height:34px;border-radius:10px;background:#fff;color:var(--gred);font:600 14px/34px system-ui;text-align:center}.days i.f{background:#BFE8CE;opacity:.75}.days i.h{background:var(--gred);color:#fff}
+.it{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid rgba(75,18,121,.12)}.it:first-of-type{margin-top:12px}.it>div{flex:1;min-width:0}.it strong{display:block}.st{font-size:15px;color:var(--mut)}
+.pill{display:inline-block;background:var(--pinkd);color:#fff;border-radius:99px;padding:1px 9px;font-size:13px;font-weight:600}.pill.l{background:var(--purd)}
+button,.btn{font:600 17px system-ui,Roboto,sans-serif;border:0;border-radius:16px;min-height:48px;padding:0 18px;background:var(--pur);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:active,.btn:active{transform:scale(.97)}button:disabled{opacity:.5}.full{width:100%;margin-top:14px;min-height:54px}.sec{background:#fff;color:var(--pur);box-shadow:inset 0 0 0 2px var(--pur)}.link{background:none;color:var(--pur);padding:0 6px}.done{background:var(--gre);color:var(--gred)}
 :focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
-ol{margin:10px 0 0;padding-left:22px}li{margin:6px 0}
-input{width:100%;font:600 22px system-ui;padding:12px 14px;border:2px solid #9DB8B3;border-radius:14px;margin-top:6px;color:var(--ink);background:#fff}label{display:block;margin-top:12px;font-weight:600}
-.ok{background:var(--soft);border:0}.row{display:flex;justify-content:space-between;gap:12px}.row b{white-space:nowrap}
-.toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 18px);max-width:448px;margin:auto;background:var(--ink);color:#fff;border-radius:14px;padding:10px 12px 10px 18px;display:none;align-items:center;justify-content:space-between;min-height:56px}.toast button{background:none;color:#7FE3D4;padding:0 10px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo .card{padding:16px}.duo h3{margin-bottom:6px}.duo ul{margin:0;padding:0;list-style:none}.duo li{padding:2px 0}.duo .lil h3{color:var(--purd)}
+ol{margin:12px 0 0;padding:0;list-style:none;counter-reset:n}ol li{counter-increment:n;display:flex;gap:10px;margin:8px 0}ol li:before{content:counter(n);flex:none;width:26px;height:26px;border-radius:50%;background:var(--pur);color:#fff;font:700 14px/26px system-ui;text-align:center}
+input{width:100%;font:700 24px system-ui;padding:12px 14px;border:2px solid #B79AD3;border-radius:16px;margin-top:6px;color:var(--ink);background:#fff}label{display:block;margin-top:14px;font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.row b{white-space:nowrap}.bar{height:12px;border-radius:9px;background:var(--lil);overflow:hidden;margin:12px 0 8px}.bar i{display:block;height:100%;background:var(--pur);border-radius:9px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:8px 12px calc(env(safe-area-inset-bottom) + 8px);display:flex;justify-content:center;gap:6px}
+nav button{flex:1;max-width:150px;flex-direction:column;gap:2px;background:none;color:var(--mut);font-size:14px;min-height:56px;padding:0;position:relative}nav button.on{background:var(--lil);color:var(--purd)}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav em{position:absolute;top:4px;left:calc(50% + 8px);background:var(--pinkd);color:#fff;font:700 12px/18px system-ui;min-width:18px;border-radius:9px;padding:0 5px}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 88px);max-width:448px;margin:auto;background:var(--ink);color:#fff;border-radius:16px;padding:8px 10px 8px 18px;display:none;align-items:center;justify-content:space-between;min-height:56px;z-index:3}.toast button{background:none;color:#E3C6FF;padding:0 10px}
+.cf{position:fixed;top:-20px;width:10px;height:16px;border-radius:3px;z-index:4;pointer-events:none;animation:cai 1.8s ease-in forwards}@keyframes cai{to{transform:translateY(105vh) rotate(560deg);opacity:.6}}@media(prefers-reduced-motion:reduce){.cf{display:none}}
 [hidden]{display:none!important}
-</style></head><body><main id="app" aria-live="polite"><p class="mut">Abrindo…</p></main><div class="toast" id="toast" role="status"></div>
-<script src="msal-browser.min.js"></script><script src="logic.js"></script>
+</style></head><body><main id="app"><p class="mut">Abrindo…</p></main><div class="toast" id="toast" role="status"></div>
+<script src="msal-browser.min.js"></script><script src="logic.js?v=5"></script>
 <script>
 const CLIENT_ID='df5b8ab1-38cf-4820-acb3-4a2f35e50cc8',SCOPES=['Files.ReadWrite'],ARQ='Controle_da_Ana';
 const L=window.Logic,app=document.getElementById('app'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -40,45 +48,55 @@ async function achar(){const f=await graph(`/me/drive/root/search(q='${ARQ}')?$s
  if(!x.length)throw new Error('naoachou');if(x.length>1)throw new Error('duplicada');fid=x[0].id;mem.set('fid',fid)}
 async function ler(){const[a,b]=await Promise.all([graph(rg('Contas','A4:N36')+'?$select=values'),graph(rg('Bastidores','A4:K44')+'?$select=values')]);C=a.values;B=b.values;lidoEm=Date.now();calc()}
 function calc(){st=L.montar(C,B,L.hojeN())}
-async function carregar(){app.innerHTML='<p class="mut">Buscando sua planilha…</p>';
+async function carregar(){app.innerHTML='<header class="top"><h1>Minha Semana</h1><p>Buscando sua planilha…</p></header>';
  try{fid=mem.get('fid');if(!fid)await achar();try{await ler()}catch(e){if(e.status!==404)throw e;await achar();await ler()}desenha()}catch(e){erro(e)}}
 function texto(e){return e.message==='naoachou'?'Não achei a planilha no OneDrive desta conta. O nome precisa começar com "'+ARQ+'".':e.message==='duplicada'?'Achei mais de uma planilha "'+ARQ+'" no OneDrive. Deixe só uma.':e.status===423||e.status===409?'A planilha está aberta em outro lugar. Feche e tente de novo.':/internet|fetch/i.test(e.message)?'Sem internet. Tente de novo daqui a pouco.':'Não consegui abrir a planilha ('+e.message+').'}
-function erro(e){app.innerHTML=`<section class="card"><h2>Algo não deu certo</h2><p>${esc(texto(e))}</p><button class="full" data-a="recarregar">Tentar de novo</button><button class="full sec" data-a="sair">Trocar de conta</button></section>`}
-let tt;function aviso(m,desf){const t=document.getElementById('toast');t.textContent=m;if(desf){const b=document.createElement('button');b.textContent='Desfazer';b.onclick=()=>{t.style.display='none';marcar(desf,false)};t.append(b)}t.style.display='flex';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',desf?8000:5000)}
-const dm=n=>{const p=L.parts(n);return p.d+' de '+L.MES[p.m]},mesN=m=>L.MES[L.parts(st.meses[m]).m],soma=a=>a.reduce((s,i)=>s+i.valor,0),qt=n=>n+(n===1?' conta':' contas');
-function hPagar(){const a=st.agora;if(!a.length){const p=st.proxima;return`<section class="card ok"><h2>Nada para pagar agora</h2><p class="mut">${p?`Próximo dia de pagar: ${dm(p.vence)}. ${p.itens.length===1?'É':'São'} ${qt(p.itens.length)}, ${L.brl(soma(p.itens))}.`:'Está tudo pago.'}</p></section>`}
- const urg=a.some(i=>i.vence<=st.hoje);
- return`<section class="card pagar ${urg?'r':'a'}"><h2>${urg?'Pagar agora':'Pagar nos próximos dias'}</h2><p>${qt(a.length)}, ${L.brl(soma(a))}. Pague pelo Itaú.</p>${a.map(i=>`<div class="it ${i.vence<=st.hoje?'r':'a'}"><div><strong>${esc(i.nome)}</strong><span class="st">${L.status(i.vence,st.hoje)}${i.m<st.mes?' ('+mesN(i.m)+')':''} · ${L.brl(i.valor)}</span></div><button data-a="paguei" data-i="${st.itens.indexOf(i)}" aria-label="Paguei ${esc(i.nome)}">Paguei</button></div>`).join('')}${a.length>1?'<button class="full sec" data-a="todas">Paguei todas</button>':''}</section>`}
-function hResgate(ed){const m=st.mes;if(!ed&&(st.fim||st.saldos[m]!==null))return'';
- const t=ed?'Corrigir o saldo da caixinha':st.antes?'Preparar '+mesN(m):'Resgate de '+mesN(m);
- const ol=ed?'':st.antes?`<ol><li>Deixe <b>${L.brl(st.total[m])}</b> no Itaú.</li><li>Coloque o restante na caixinha.</li></ol>`:`<ol><li>Tire <b>${L.brl(st.total[m])}</b> da caixinha.</li><li>Mande tudo para o Itaú.</li></ol>`;
- return`<section class="card"><h2>${t}</h2>${ol}<label for="sal">Quanto ficou na caixinha?</label><input id="sal" inputmode="decimal" autocomplete="off" placeholder="Ex.: 24.000,00" value="${ed&&st.saldos[m]!==null?String(st.saldos[m]).replace('.',','):''}"><button class="full" data-a="saldo">Pronto</button></section>`}
-function hPote(){const s=st.semana;return`<section class="card pote"><p>Livre por semana</p><b>${L.brl(s.valor)}</b><p>${s.comecou?`Entra mais em ${s.faltam} ${s.faltam===1?'dia':'dias'}. Quanto ainda resta? Veja o saldo da conta no Nubank.`:'Começa na segunda, '+dm(s.seg0)+'.'}</p></section>`}
-function desenha(){const h=new Date().getHours(),oi=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
- if(tela==='hoje'){const u=st.agora.length;app.innerHTML=`<h1>${oi}, Ana</h1>${st.fim?'<section class="card"><h2>O plano terminou em julho</h2><p>Hora de montar o próximo.</p></section>':''}${u?hPagar()+hPote():hPote()+hPagar()}${hResgate()}<button class="sec" data-a="mes">Ver o mês todo</button>`}
- else if(tela==='mes'){const l=st.itens.filter(i=>i.m===st.mes&&!i.auto).sort((a,b)=>(a.vence??1e9)-(b.vence??1e9));
-  app.innerHTML=`<h1>Contas de ${mesN(st.mes)}</h1><section class="card">${l.map(i=>`<div class="it"><div><strong>${esc(i.nome)}</strong><span class="st mut">${i.vence===null?'Sem dia':'Dia '+L.parts(i.vence).d} · ${L.brl(i.valor)}${i.como?' · '+esc(i.como):''}</span></div><button class="${i.ok?'link':'sec'}" data-a="${i.ok?'desf':'paguei'}" data-i="${st.itens.indexOf(i)}">${i.ok?'Pago ✓':'Paguei'}</button></div>`).join('')}</section>
-  <section class="card"><div class="row"><span>Na caixinha</span><b>${L.brl(st.caixinha)}</b></div><p class="mut">${st.ls<0?'Valor inicial.':'Anotado em '+mesN(st.ls)+'.'} Desse total, ${L.brl(st.reserva)} são para imprevistos até julho.</p>${st.saldos[st.mes]!==null?'<button class="link" data-a="corrigir">Corrigir saldo</button>':''}</section>
-  <section class="card"><h2>Lembretes no celular</h2><p class="mut">Toque em cada um e salve na Google Agenda. Só precisa fazer uma vez.</p>${L.lembretes(st,REDIRECT).map(x=>`<a class="btn sec full" target="_blank" rel="noopener" href="${esc(x.link)}">${esc(x.titulo)}</a>`).join('')}</section>
-  <button data-a="hoje">Voltar</button><button class="link" data-a="sair">Sair da conta</button>`}
- else app.innerHTML=hResgate(true)+'<button class="sec" data-a="mes">Voltar</button>'}
+function erro(e){app.innerHTML=`<header class="top"><h1>Minha Semana</h1></header><section class="card"><h2>Algo não deu certo</h2><p>${esc(texto(e))}</p><button class="full" data-a="recarregar">Tentar de novo</button><button class="full sec" data-a="sair">Trocar de conta</button></section>`}
+let tt,conf=null;function aviso(m,desf){const t=document.getElementById('toast');t.textContent=m;if(desf){const b=document.createElement('button');b.textContent='Desfazer';b.onclick=()=>{t.style.display='none';marcar(desf,false)};t.append(b)}t.style.display='flex';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',desf?8000:5000)}
+const SEM=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const dm=n=>{const p=L.parts(n);return p.d+' de '+L.MES[p.m]},mesN=m=>L.MES[L.parts(st.meses[m]).m],soma=a=>a.reduce((s,i)=>s+i.valor,0),qt=n=>n+(n===1?' conta':' contas'),dd=n=>n+(n===1?' dia':' dias');
+const ix=i=>st.itens.indexOf(i),precisaResgate=()=>!st.fim&&st.saldos[st.mes]===null;
+const ICO={hoje:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',mes:'<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>',lemb:'<path d="M6 9a6 6 0 0 1 12 0c0 7 2 8 2 8H4s2-1 2-8M10 21h4"/>'};
+function nav(){const n=st.agora.filter(i=>i.vence<=st.hoje).length+(precisaResgate()?1:0),f=faltamLemb();
+ return'<nav>'+[['hoje','Hoje',n],['mes','Contas',0],['lemb','Lembretes',f]].map(([k,t,b])=>`<button data-a="${k}" class="${tela===k?'on':''}" ${tela===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>${t}${b?`<em aria-label="${b} pendente${b>1?'s':''}">${b}</em>`:''}</button>`).join('')+'</nav>'}
+const feitosL=()=>(mem.get('lemb2')||'').split(',').filter(Boolean),faltamLemb=()=>L.lembretes(st,REDIRECT).filter(x=>!feitosL().includes(x.id)).length;
+function linha(i,tag){return`<div class="it"><div><strong>${esc(i.nome)}</strong><span class="st">${L.brl(i.valor)}${i.como?' · '+esc(i.como):''}</span>${tag||''}</div><button class="${i.ok?'done':''}" data-a="${i.ok?'desf':'paguei'}" data-i="${ix(i)}" aria-label="${i.ok?'Desfazer pagamento de ':'Paguei '}${esc(i.nome)}">${i.ok?'Pago ✓':'Paguei'}</button></div>`}
+function hPagar(){const a=st.agora;if(!a.length)return'';const urg=a.some(i=>i.vence<=st.hoje),atr=a.some(i=>i.vence<st.hoje),n=a[0].vence-st.hoje;
+ return`<section class="card ${urg?'pink':'lil'}"><h2>${atr?'Tem conta atrasada':urg?'Hoje é dia de pagar':n===1?'Amanhã é dia de pagar':'Em '+dd(n)+', dia de pagar'}</h2><p>${qt(a.length)}: <b>${L.brl(soma(a))}</b>, pelo Nubank</p>${a.map(i=>linha(i,i.vence<st.hoje?` <span class="pill">Atrasada${i.m<st.mes?', '+mesN(i.m):''}</span>`:a.some(x=>x.vence!==a[0].vence)?` <span class="pill l">${L.status(i.vence,st.hoje)}</span>`:'')).join('')}${a.length>1?`<button class="full sec" data-a="todas">Paguei todas</button>`:''}</section>`}
+function hResgate(ed){const m=st.mes;if(!ed&&!precisaResgate())return'';const jan=m===0;
+ const t=ed?'Corrigir o saldo da caixinha':jan?'Preparar '+mesN(m):'Resgate de '+mesN(m);
+ const ol=ed?'':jan?`<ol><li><span>Deixe <b>${L.brl(st.total[m])}</b> na conta do Nubank</span></li><li><span>Coloque o restante na caixinha</span></li></ol>`:`<ol><li><span>Tire <b>${L.brl(st.total[m])}</b> da caixinha</span></li><li><span>Deixe na conta do Nubank</span></li></ol>${st.cedo?'<p><span class="pill">Faça antes das 7h30, hora do Pix da semana</span></p>':''}`;
+ return`<section class="card lil"><h2>${t}</h2>${ol}<label for="sal">Quanto ficou na caixinha?</label><input id="sal" inputmode="decimal" autocomplete="off" placeholder="Digite o valor" value="${ed&&st.saldos[m]!==null?String(st.saldos[m]).replace('.',','):''}">${st.esperado!==null&&!ed?`<p class="mut" style="margin-top:6px">Deve dar perto de ${L.brl(st.esperado)}.</p>`:''}<button class="full" data-a="saldo">Salvar</button></section>`}
+function hLivre(){const s=st.semana,seg=s.dia===0;return`<section class="card gre"><h3>${seg?'Hoje entra dinheiro livre no Itaú':'Livre por semana, no Itaú'}</h3><p class="big">${L.brl(s.valor)}</p>${s.comecou?`<div class="days" role="img" aria-label="${s.faltam===7?'Hoje é segunda':'Faltam '+dd(s.faltam)+' para segunda'}">${['S','T','Q','Q','S','S','D'].map((x,k)=>`<i class="${k<s.dia?'f':k===s.dia?'h':''}">${x}</i>`).join('')}</div><p>${seg?'O Pix sai às 7h30. ':`Entra mais em <b>${dd(s.faltam)}</b>. `}Quanto ainda tem? Olhe o saldo do Itaú.</p>`:`<p>Primeiro Pix: segunda, ${dm(s.seg0)}, às 7h30.</p>`}</section>`}
+function hBancos(){return`<h2 style="margin-top:6px">Qual eu uso?</h2><div class="duo"><section class="card lil"><h3>Nubank</h3><ul><li>Contas</li><li>Fatura</li><li>Mercado</li><li>Combustível</li></ul><p class="mut" style="margin-top:6px">Débito ou Pix</p></section><section class="card gre"><h3>Itaú</h3><ul><li>Gastos livres</li><li><b>${L.brl(st.semana.valor)}</b> por semana</li></ul><p class="mut" style="margin-top:6px">Débito ou Pix</p></section></div>`}
+function hDia1(){const r=st.proxResgate;if(!r||precisaResgate())return'';const n=r.data-st.hoje;return`<section class="card"><div class="row"><h3>Dia 1º: caixinha</h3><span class="pill l">em ${dd(n)}</span></div><p style="margin-top:6px">Tirar <b>${L.brl(r.valor)}</b> e deixar na conta do Nubank.</p></section>`}
+function hOk(){if(st.agora.length||precisaResgate()||st.fim)return'';const p=st.proxima;return`<section class="card"><h2>Tudo em dia ✓</h2><p class="mut">${p?`Próximo pagamento: ${dm(p.vence)}, ${L.brl(soma(p.itens))}.`:'Não falta pagar nada.'}</p></section>`}
+function desenha(){const h=new Date().getHours(),oi=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite',p=L.parts(st.hoje),top=(a,b)=>`<header class="top"><h1>${a}</h1><p>${b}</p></header>`;let x='';
+ if(tela==='hoje'){const atr=st.agora.some(i=>i.vence<=st.hoje);x=top(oi+', Ana',SEM[p.w][0].toUpperCase()+SEM[p.w].slice(1)+', '+dm(st.hoje))+(st.fim?'<section class="card lil"><h2>O plano terminou em julho</h2><p>Hora de montar o próximo com o João.</p></section>':'')+(atr?hPagar()+hResgate():hResgate()+hPagar())+hOk()+hLivre()+hBancos()+hDia1()}
+ else if(tela==='mes'){const l=st.itens.filter(i=>i.m===st.mes&&!i.auto),pg=l.filter(i=>i.ok),fal=soma(l.filter(i=>!i.ok)),dias=[...new Set(l.map(i=>i.vence))].sort((a,b)=>(a??1e9)-(b??1e9));
+  x=top('Contas de '+mesN(st.mes),'Tudo pelo Nubank')+`<section class="card"><h2>${pg.length} de ${l.length} pagas</h2><div class="bar"><i style="width:${l.length?pg.length/l.length*100:0}%"></i></div><p class="mut">${fal?'Falta pagar '+L.brl(fal)+'.':'Tudo pago neste mês!'}</p></section>`+dias.map(d=>{const g=l.filter(i=>i.vence===d);return`<section class="card"><div class="row"><h2>${d===null?'Sem dia':'Dia '+L.parts(d).d}</h2><b>${L.brl(soma(g))}</b></div>${g.map(i=>linha(i)).join('')}</section>`}).join('')+
+  `<section class="card"><h3>Mercado</h3><p class="mut">Até ${L.brl(st.mercado)} no mês. O João acompanha.</p></section><section class="card lil"><div class="row"><h3>Na caixinha</h3><b>${L.brl(st.caixinha)}</b></div><p class="mut">${st.ls<0?'Valor inicial.':'Anotado em '+mesN(st.ls)+'.'} ${L.brl(st.reserva)} são para imprevistos até julho.</p>${st.saldos[st.mes]!==null?'<button class="link" data-a="corrigir">Corrigir saldo</button>':''}</section>`}
+ else if(tela==='lemb'){const f=feitosL();x=top('Lembretes','Avisos no celular pela Google Agenda')+`<section class="card"><h2>${faltamLemb()?'Toque e salve cada um':'Lembretes criados ✓'}</h2><p class="mut">Na agenda, confira se está repetindo e toque em Salvar. É só uma vez.</p>${L.lembretes(st,REDIRECT).map(y=>`<div class="it"><div><strong>${esc(y.titulo)}</strong><span class="st">${y.quando}</span></div><a class="btn ${f.includes(y.id)?'done':''}" data-l="${y.id}" target="_blank" rel="noopener" href="${esc(y.link)}" aria-label="Criar lembrete: ${esc(y.titulo)}">${f.includes(y.id)?'Feito ✓':'Criar'}</a></div>`).join('')}</section><button class="link" data-a="sair">Sair da conta</button>`}
+ else x=top('Caixinha',mesN(st.mes))+hResgate(true)+'<button class="sec" data-a="mes">Voltar</button>';
+ app.innerHTML=x+nav()}
+function festa(){for(let i=0;i<28;i++){const c=document.createElement('i');c.className='cf';c.style.cssText=`left:${Math.random()*100}%;background:${['#7A1FC4','#FF9DBF','#8FDDB0','#D9B8F5'][i%4]};animation-delay:${Math.random()*.5}s`;document.body.append(c);setTimeout(()=>c.remove(),2600)}}
 const col=m=>'HIJKLMN'[m];
 // confere na planilha se a linha ainda é a mesma conta antes de gravar
 async function gravar(i,ok){const r=await graph(rg('Contas',`A${i.linha}:N${i.linha}`)+'?$select=values');if(String(r.values[0][0])!==i.nome)throw new Error('a planilha mudou; abra o app de novo');
  await graph(rg('Contas',col(i.m)+i.linha),{method:'PATCH',body:{values:[[ok?'✓':'']]}});C[i.linha-4][7+i.m]=ok?'✓':''}
 async function marcar(l,ok){if(ocupado)return;ocupado=true;document.querySelectorAll('button').forEach(b=>b.disabled=true);let er=null;const feitos=[];
  for(const i of l){try{await gravar(i,ok);feitos.push(i)}catch(e){er=e;break}}
- ocupado=false;calc();desenha();if(er)aviso((feitos.length?'Só parte foi salva. ':'Não salvou. ')+texto(er));else aviso(ok?(l.length>1?'Tudo marcado como pago':l[0].nome+' paga'):'Desfeito',ok?feitos:null)}
-async function salvarSaldo(){const v=L.valorBR(document.getElementById('sal').value);if(v===null)return aviso('Digite só o valor. Exemplo: 24.000,00');if(ocupado)return;ocupado=true;
+ ocupado=false;calc();desenha();if(er)aviso((feitos.length?'Só parte foi salva. ':'Não salvou. ')+texto(er));else{const r=st.itens.filter(i=>i.m===l[0].m&&i.vence===l[0].vence&&!i.pago).length;if(ok&&!r)festa();aviso(ok?(r?'Anotado! '+(r===1?'Falta 1':'Faltam '+r)+' desse dia':'Muito bem! Tudo pago desse dia'):'Desfeito',ok?feitos:null)}}
+async function salvarSaldo(){const v=L.valorBR(document.getElementById('sal').value);if(v===null)return aviso('Digite só o valor. Exemplo: 24.000,00');if(ocupado)return;if(st.esperado!==null&&Math.abs(v-st.esperado)>1500&&conf!==v){conf=v;return aviso('Eu esperava perto de '+L.brl(st.esperado)+'. Se está certo, toque em Salvar de novo.')}ocupado=true;
  const m=st.mes;try{const r=await graph(rg('Contas','A22:A22')+'?$select=values');if(!String(r.values[0][0]).startsWith('Saldo da caixinha'))throw new Error('a planilha mudou');
- await graph(rg('Contas',col(m)+'22'),{method:'PATCH',body:{values:[[v]]}});C[18][7+m]=v;calc();if(tela==='corrigir')tela='mes';desenha();aviso('Anotado: '+L.brl(v))}catch(e){aviso('Não salvou. '+texto(e))}finally{ocupado=false}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ await graph(rg('Contas',col(m)+'22'),{method:'PATCH',body:{values:[[v]]}});C[18][7+m]=v;calc();if(tela==='corrigir')tela='mes';desenha();festa();aviso('Anotado: '+L.brl(v))}catch(e){aviso('Não salvou. '+texto(e))}finally{ocupado=false}}
+document.addEventListener('click',e=>{const k=e.target.closest('[data-l]');if(k){const f=feitosL();if(!f.includes(k.dataset.l))mem.set('lemb2',f.concat(k.dataset.l).join(','));setTimeout(desenha,600);return}const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
  if(a==='entrar')pca.loginRedirect({scopes:SCOPES,prompt:'select_account'});
  else if(a==='sair'){mem.set('fid',null);mem.set('conta',null);const c=conta;conta=null;pca.clearCache({account:c}).catch(()=>{}).finally(login)}
  else if(a==='recarregar')carregar();else if(a==='paguei')marcar([st.itens[b.dataset.i]],true);else if(a==='desf')marcar([st.itens[b.dataset.i]],false);
  else if(a==='todas')marcar(st.agora.slice(),true);else if(a==='saldo')salvarSaldo();else{tela=a;desenha();scrollTo(0,0)}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&st&&!ocupado&&Date.now()-lidoEm>6e4&&document.activeElement.id!=='sal')ler().then(()=>{if(document.activeElement.id!=='sal'){desenha()}}).catch(()=>aviso('Não consegui atualizar agora.'))});
-function login(){tela='hoje';app.innerHTML='<h1>Minha Semana</h1><section class="card"><p>Entre com a sua conta Microsoft (Hotmail) para abrir a planilha.</p><button class="full" data-a="entrar">Entrar</button></section>'}
+function login(){tela='hoje';app.innerHTML='<header class="top"><h1>Minha Semana</h1><p>Seu dinheiro, sem complicação</p></header><section class="card"><p>Entre com a sua conta Microsoft (Hotmail) para abrir a planilha.</p><button class="full" data-a="entrar">Entrar</button></section>'}
 (async()=>{try{await pca.initialize();const r=await pca.handleRedirectPromise();if(r&&r.account){conta=r.account;mem.set('conta',conta.homeAccountId);mem.set('fid',null)}
  else{const id=mem.get('conta');conta=pca.getAllAccounts().find(a=>a.homeAccountId===id)||null}conta?carregar():login()}catch(e){erro(e)}})();
 </script></body></html>

@@ -37,7 +37,10 @@
     const depois = abertas.filter(i => i.vence !== null && i.vence > hoje + aviso).sort((a, b) => a.vence - b.vence);
     const proxima = depois.length ? { vence: depois[0].vence, itens: depois.filter(i => i.vence === depois[0].vence) } : null;
     return { hoje, meses, total, mes, antes: hoje < meses[0], fim: mReal > 6, itens, agora, proxima, saldos, ls, caixinha, reserva, mercado,
-      semana: { valor: pote[mp], comecou: hoje >= seg0, seg0, faltam: seg + 7 - hoje } };
+      semana: { valor: pote[mp], comecou: hoje >= seg0, seg0, faltam: seg + 7 - hoje, dia: hoje < seg0 ? -1 : hoje - seg },
+      // dia 1º em plena segunda: o resgate precisa vir antes do Pix das 7h30
+      cedo: mes > 0 && hoje === meses[mes] && parts(hoje).w === 1, esperado: mes === 0 ? inicial - total[0] : (saldos[mes - 1] !== null ? saldos[mes - 1] - total[mes] : null),
+      proxResgate: mes < 6 && mReal <= 6 ? { data: meses[mes + 1], valor: total[mes + 1], m: mes + 1 } : null };
   }
   function status(v, hoje) { const n = v - hoje; return n < 0 ? 'Atrasada' : n === 0 ? 'Vence hoje' : n === 1 ? 'Vence amanhã' : 'Vence em ' + n + ' dias'; }
   function valorBR(t) {
@@ -52,13 +55,17 @@
   function lembretes(st, url) {
     const dias = [...new Set(st.itens.filter(i => !i.auto && i.vence !== null).map(i => parts(i.vence).d))].sort((a, b) => a - b);
     const fim = parts(st.meses[6]), ate = '' + fim.y + String(fim.m + 1).padStart(2, '0') + '31T235959Z';
-    const mk = (titulo, ds) => {
-      let n = Math.max(st.hoje + 1, st.meses[0]); while (!ds.includes(parts(n).d)) n++;
+    const ev = (id, titulo, n, hora, regra) => {
       const p = parts(n), b = '' + p.y + String(p.m + 1).padStart(2, '0') + String(p.d).padStart(2, '0');
-      const q = new URLSearchParams({ action: 'TEMPLATE', text: titulo, dates: b + 'T090000/' + b + 'T091500', ctz: 'America/Sao_Paulo', details: 'Abra o app: ' + url, recur: 'RRULE:FREQ=MONTHLY;BYMONTHDAY=' + ds.join(',') + ';UNTIL=' + ate });
-      return { titulo, link: 'https://calendar.google.com/calendar/render?' + q };
+      const q = new URLSearchParams({ action: 'TEMPLATE', text: titulo, dates: b + 'T' + hora + '0000/' + b + 'T' + hora + '1500', ctz: 'America/Sao_Paulo', details: 'Abra o app: ' + url, recur: 'RRULE:' + regra + ';UNTIL=' + ate });
+      return { id, titulo, link: 'https://calendar.google.com/calendar/render?' + q };
     };
-    return [mk('Dia 1º: resgatar da caixinha', [1])].concat(dias.map(d => mk('Pagar as contas do dia ' + d, d > 1 ? [d - 1, d] : [1])));
+    const ini = Math.max(st.hoje + 1, st.meses[0]);
+    const mensal = (id, t, ds, h) => { let n = ini; while (!ds.includes(parts(n).d)) n++; return ev(id, t, n, h || '09', 'FREQ=MONTHLY;BYMONTHDAY=' + ds.join(',')); };
+    let seg = ini; while (parts(seg).w !== 1) seg++;
+    return [Object.assign(mensal('d1', 'Dia 1º: resgatar da caixinha', [1], '07'), { quando: 'Todo dia 1º, às 7h' })]
+      .concat(dias.map(d => Object.assign(mensal('p' + d, 'Pagar as contas do dia ' + d, d > 1 ? [d - 1, d] : [1]), { quando: d > 1 ? 'Dias ' + (d - 1) + ' e ' + d + ', às 9h' : 'Dia 1º, às 9h' })))
+      .concat([Object.assign(ev('seg', 'Segunda: conferir o Pix da semana no Itaú', seg, '08', 'FREQ=WEEKLY;BYDAY=MO'), { quando: 'Toda segunda, às 8h' })]);
   }
   g.Logic = { montar, status, valorBR, brl, parts, hojeN, day, MES, lembretes };
 })(typeof window === 'undefined' ? globalThis : window);
